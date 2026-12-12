@@ -26,8 +26,34 @@ connectDB().then(() => {
 
 const app = express(); 
 
+// Parse comma-separated CORS_ORIGIN allowlist; preserve open local CORS when unset
+const rawCorsOrigin = process.env.CORS_ORIGIN || '';
+const allowedOrigins = rawCorsOrigin
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const corsOptions =
+  allowedOrigins.length > 0
+    ? {
+        origin: (requestOrigin, callback) => {
+          // Allow non-browser requests (health checks, curl, server-to-server)
+          if (!requestOrigin) {
+            return callback(null, true);
+          }
+          const normalized = requestOrigin.replace(/\/+$/, '');
+          if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+            return callback(null, true);
+          }
+          return callback(null, false);
+        },
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+      }
+    : undefined;
+
 // Middleware to allow frontend requests and parse JSON bodies
-app.use(cors());
+app.use(corsOptions ? cors(corsOptions) : cors());
 app.use(express.json());
 
 // Simple health check route
@@ -45,8 +71,8 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/saved-rides', savedRideRoutes);
 
-// Start the server
+// Start the server bound to 0.0.0.0 for cloud/container hosting
 const PORT = process.env.PORT || 5001;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -1,8 +1,8 @@
 import { createContext, useContext, useState } from 'react';
 import axios from 'axios';
 
-// Point all Axios requests to our Express backend
-axios.defaults.baseURL = 'http://localhost:5001';
+// Point all Axios requests to our Express backend (uses VITE_API_URL in production)
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
 const AuthContext = createContext();
 
