@@ -36,18 +36,18 @@ const demoDrivers = [
 
 // 12 demo rides linked to the demo drivers above (driverIndex 0..3)
 const demoRidesData = [
-  { driverIndex: 0, from: 'Main Campus Gate', to: 'Hebbal Flyover', date: '2026-12-10', time: '08:30', totalSeats: 3, pricePerSeat: 40 },
-  { driverIndex: 1, from: 'Yelahanka', to: 'Main Campus Gate', date: '2026-12-10', time: '08:15', totalSeats: 4, pricePerSeat: 50 },
-  { driverIndex: 2, from: 'Main Campus Gate', to: 'Majestic Metro', date: '2026-12-10', time: '17:00', totalSeats: 3, pricePerSeat: 60 },
-  { driverIndex: 3, from: 'Indiranagar', to: 'Main Campus Gate', date: '2026-12-11', time: '08:00', totalSeats: 2, pricePerSeat: 70 },
-  { driverIndex: 0, from: 'Main Campus Gate', to: 'MG Road', date: '2026-12-11', time: '16:30', totalSeats: 3, pricePerSeat: 65 },
-  { driverIndex: 1, from: 'Main Campus Gate', to: 'Yeshwanthpur', date: '2026-12-11', time: '17:15', totalSeats: 3, pricePerSeat: 45 },
-  { driverIndex: 2, from: 'Koramangala', to: 'Main Campus Gate', date: '2026-12-12', time: '07:45', totalSeats: 3, pricePerSeat: 90 },
-  { driverIndex: 3, from: 'Main Campus Gate', to: 'Whitefield', date: '2026-12-12', time: '17:30', totalSeats: 4, pricePerSeat: 100 },
-  { driverIndex: 0, from: 'Main Campus Gate', to: 'Electronic City', date: '2026-12-13', time: '18:00', totalSeats: 3, pricePerSeat: 120 },
-  { driverIndex: 1, from: 'Jayanagar', to: 'Main Campus Gate', date: '2026-12-13', time: '08:10', totalSeats: 2, pricePerSeat: 80 },
-  { driverIndex: 2, from: 'Main Campus Gate', to: 'Marathahalli', date: '2026-12-14', time: '16:45', totalSeats: 3, pricePerSeat: 85 },
-  { driverIndex: 3, from: 'RT Nagar', to: 'Main Campus Gate', date: '2026-12-14', time: '08:30', totalSeats: 3, pricePerSeat: 35 },
+  { driverIndex: 0, from: 'Atria Institute of Technology', to: 'Hebbal Flyover', date: '2026-12-10', time: '08:30', totalSeats: 3, pricePerSeat: 40 },
+  { driverIndex: 1, from: 'Yelahanka', to: 'Atria Institute of Technology', date: '2026-12-10', time: '08:15', totalSeats: 4, pricePerSeat: 50 },
+  { driverIndex: 2, from: 'Atria Institute of Technology', to: 'Majestic Metro', date: '2026-12-10', time: '17:00', totalSeats: 3, pricePerSeat: 60 },
+  { driverIndex: 3, from: 'Indiranagar', to: 'Atria Institute of Technology', date: '2026-12-11', time: '08:00', totalSeats: 2, pricePerSeat: 70 },
+  { driverIndex: 0, from: 'Atria Institute of Technology', to: 'MG Road', date: '2026-12-11', time: '16:30', totalSeats: 3, pricePerSeat: 65 },
+  { driverIndex: 1, from: 'Atria Institute of Technology', to: 'Yeshwanthpur', date: '2026-12-11', time: '17:15', totalSeats: 3, pricePerSeat: 45 },
+  { driverIndex: 2, from: 'Koramangala', to: 'Atria Institute of Technology', date: '2026-12-12', time: '07:45', totalSeats: 3, pricePerSeat: 90 },
+  { driverIndex: 3, from: 'Atria Institute of Technology', to: 'Whitefield', date: '2026-12-12', time: '17:30', totalSeats: 4, pricePerSeat: 100 },
+  { driverIndex: 0, from: 'Atria Institute of Technology', to: 'Electronic City', date: '2026-12-13', time: '18:00', totalSeats: 3, pricePerSeat: 120 },
+  { driverIndex: 1, from: 'Jayanagar', to: 'Atria Institute of Technology', date: '2026-12-13', time: '08:10', totalSeats: 2, pricePerSeat: 80 },
+  { driverIndex: 2, from: 'Atria Institute of Technology', to: 'Marathahalli', date: '2026-12-14', time: '16:45', totalSeats: 3, pricePerSeat: 85 },
+  { driverIndex: 3, from: 'RT Nagar', to: 'Atria Institute of Technology', date: '2026-12-14', time: '08:30', totalSeats: 3, pricePerSeat: 35 },
 ];
 
 const seedDemoData = async () => {

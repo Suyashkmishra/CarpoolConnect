@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="CarpoolConnect Favicon">
+  <defs>
+    <linearGradient id="ccFavGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="40%" stop-color="#2563EB" />
+      <stop offset="75%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <mask id="ccFavMask">
+      <rect x="0" y="0" width="64" height="64" fill="#FFFFFF" />
+      <path d="M 21 39 L 33 39" stroke="#000000" stroke-width="12" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A" />
+
+  <g mask="url(#ccFavMask)">
+    <path
+      d="M 50 25 L 39 25 A 13 13 0 0 0 39 51 L 50 51"
+      stroke="url(#ccFavGrad)"
+      stroke-width="7.6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 50 25 L 39 25 A 13 13 0 0 0 39 51 L 50 51"
+      stroke="#FFFFFF"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-dasharray="4 5"
+      stroke-dashoffset="-2"
+      opacity="0.95"
+    />
+  </g>
+
+  <path
+    d="M 39 13 L 25 13 A 13 13 0 0 0 25 39 L 37 39"
+    stroke="url(#ccFavGrad)"
+    stroke-width="7.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 39 13 L 25 13 A 13 13 0 0 0 25 39 L 37 39"
+    stroke="#FFFFFF"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-dasharray="4 5"
+    stroke-dashoffset="-2"
+    opacity="0.95"
+  />
+</svg>

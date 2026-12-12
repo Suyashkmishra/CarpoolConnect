@@ -45,6 +45,12 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
+  // Update user details in state and localStorage (e.g. after editing profile)
+  const updateUser = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+  };
+
   // Clear saved auth data on logout
   const logout = () => {
     setToken(null);
@@ -55,7 +61,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, register, logout }}>
+    <AuthContext.Provider value={{ user, token, login, register, updateUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

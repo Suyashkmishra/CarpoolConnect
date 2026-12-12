@@ -5,12 +5,24 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const rideRoutes = require('./routes/rideRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const messageRoutes = require('./routes/messageRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const savedRideRoutes = require('./routes/savedRideRoutes');
+const { reconcileStaleBookingOperations } = require('./controllers/bookingController');
+const { startReminderScheduler } = require('./utils/reminderScheduler');
 
 // Load environment variables from .env file
 dotenv.config();
 
-// Connect to MongoDB Atlas
-connectDB();
+// Connect to MongoDB, reconcile interrupted booking ops, and start automatic ride reminder scheduler
+connectDB().then(() => {
+  reconcileStaleBookingOperations({ staleMs: 0 }).catch((err) => {
+    console.error('Startup reconciliation warning:', err.message);
+  });
+  startReminderScheduler();
+});
 
 const app = express(); 
 
@@ -27,6 +39,11 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/rides', rideRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/messages', messageRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/saved-rides', savedRideRoutes);
 
 // Start the server
 const PORT = process.env.PORT || 5001;

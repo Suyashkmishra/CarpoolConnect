@@ -23,9 +23,32 @@ const bookingSchema = new mongoose.Schema(
       enum: ['pending', 'accepted', 'rejected', 'cancelled'],
       default: 'pending',
     },
+    // Durable operation-state fields for crash/failure recovery without multi-document transactions
+    pendingOperation: {
+      type: String,
+      enum: ['none', 'accepting', 'cancelling'],
+      default: 'none',
+    },
+    activeAttemptId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
+    operationStartedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
+  }
+);
+
+// Prevent a rider from having more than one active (pending or accepted) booking per ride
+bookingSchema.index(
+  { ride: 1, rider: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { status: { $in: ['pending', 'accepted'] } },
   }
 );
 

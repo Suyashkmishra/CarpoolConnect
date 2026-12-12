@@ -31,4 +31,37 @@ const auth = async (req, res, next) => {
   }
 };
 
+// Rejects requests from suspended user accounts on protected actions
+const requireActiveUser = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Authentication required' });
+  }
+  if (req.user.accountStatus === 'suspended') {
+    const reasonText = req.user.suspensionReason
+      ? ` Reason: ${req.user.suspensionReason}`
+      : '';
+    return res.status(403).json({
+      message: `Your account is currently suspended and cannot perform this action.${reasonText}`,
+    });
+  }
+  next();
+};
+
+// Enforces server-side administrator role authorization
+const requireAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Authentication required' });
+  }
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ message: 'Forbidden: administrator access required' });
+  }
+  if (req.user.accountStatus === 'suspended') {
+    return res.status(403).json({ message: 'Administrator account is suspended' });
+  }
+  next();
+};
+
+auth.requireActiveUser = requireActiveUser;
+auth.requireAdmin = requireAdmin;
+
 module.exports = auth;

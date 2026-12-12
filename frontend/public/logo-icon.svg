@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="CarpoolConnect interlocking CC road monogram">
+  <defs>
+    <linearGradient id="ccRoadGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="35%" stop-color="#2563EB" />
+      <stop offset="70%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <mask id="ccInterlockMask">
+      <rect x="0" y="0" width="64" height="64" fill="#FFFFFF" />
+      <path d="M 21 39 L 33 39" stroke="#000000" stroke-width="11.2" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <!-- Right C road ribbon (passes cleanly under Left C lower arm) -->
+  <g mask="url(#ccInterlockMask)">
+    <path
+      d="M 52 25 L 39.5 25 A 13.5 13.5 0 0 0 39.5 52 L 52 52"
+      stroke="url(#ccRoadGrad)"
+      stroke-width="6.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 52 25 L 39.5 25 A 13.5 13.5 0 0 0 39.5 52 L 52 52"
+      stroke="#FFFFFF"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-dasharray="3.2 4.2"
+      stroke-dashoffset="-2"
+      opacity="0.92"
+    />
+  </g>
+
+  <!-- Left C road ribbon (passes over Right C) -->
+  <path
+    d="M 39 12 L 24.5 12 A 13.5 13.5 0 0 0 24.5 39 L 38 39"
+    stroke="url(#ccRoadGrad)"
+    stroke-width="6.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 39 12 L 24.5 12 A 13.5 13.5 0 0 0 24.5 39 L 38 39"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-dasharray="3.2 4.2"
+    stroke-dashoffset="-2"
+    opacity="0.92"
+  />
+</svg>

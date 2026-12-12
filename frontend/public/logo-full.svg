@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 68" width="332" height="68" fill="none" role="img" aria-label="CarpoolConnect — Share Rides. Travel Together.">
+  <defs>
+    <linearGradient id="ccFullGrad" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="35%" stop-color="#2563EB" />
+      <stop offset="70%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="ccWordGrad" x1="165" y1="16" x2="295" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <mask id="ccFullMask">
+      <rect x="0" y="0" width="64" height="68" fill="#FFFFFF" />
+      <path d="M 21 41 L 33 41" stroke="#000000" stroke-width="11.2" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <!-- Interlocking CC Road Monogram -->
+  <g transform="translate(2, 0)">
+    <g mask="url(#ccFullMask)">
+      <path
+        d="M 52 27 L 39.5 27 A 13.5 13.5 0 0 0 39.5 54 L 52 54"
+        stroke="url(#ccFullGrad)"
+        stroke-width="6.8"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 52 27 L 39.5 27 A 13.5 13.5 0 0 0 39.5 54 L 52 54"
+        stroke="#FFFFFF"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-dasharray="3.2 4.2"
+        stroke-dashoffset="-2"
+        opacity="0.92"
+      />
+    </g>
+
+    <path
+      d="M 39 14 L 24.5 14 A 13.5 13.5 0 0 0 24.5 41 L 38 41"
+      stroke="url(#ccFullGrad)"
+      stroke-width="6.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 39 14 L 24.5 14 A 13.5 13.5 0 0 0 24.5 41 L 38 41"
+      stroke="#FFFFFF"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-dasharray="3.2 4.2"
+      stroke-dashoffset="-2"
+      opacity="0.92"
+    />
+  </g>
+
+  <!-- Wordmark + Tagline -->
+  <text
+    x="70"
+    y="35"
+    font-family="'Inter', 'SF Pro Display', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="-0.6"
+  >
+    <tspan fill="#0F172A">Carpool</tspan><tspan fill="url(#ccWordGrad)">Connect</tspan>
+  </text>
+  <text
+    x="71"
+    y="53"
+    fill="#64748B"
+    font-family="'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif"
+    font-size="11.5"
+    font-weight="600"
+    letter-spacing="0.4"
+  >
+    Share Rides. Travel Together.
+  </text>
+</svg>

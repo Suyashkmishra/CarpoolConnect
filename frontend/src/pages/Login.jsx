@@ -17,8 +17,8 @@ function Login() {
     setLoading(true);
 
     try {
-      await login(email, password);
-      navigate('/');
+      const data = await login(email, password);
+      navigate(data?.user?.role === 'admin' ? '/admin' : '/');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
     } finally {
@@ -27,41 +27,62 @@ function Login() {
   };
 
   return (
-    <div className="card form-card">
-      <h2>Student Login</h2>
-      {error && <div className="error-msg">{error}</div>}
-
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="student@college.edu"
-            required
-          />
+    <div className="auth-shell">
+      <div className="auth-card">
+        <div className="auth-header">
+          <Link to="/" className="auth-logo-link" aria-label="CarpoolConnect Home">
+            <img
+              src="/logo-light.svg"
+              alt="CarpoolConnect — Share Rides. Travel Together."
+              className="auth-brand-logo"
+            />
+          </Link>
+          <span className="auth-badge">Welcome Back</span>
+          <h1>Student Login</h1>
+          <p>Sign in to book seats, chat with drivers, and manage campus rides.</p>
         </div>
 
-        <div className="form-group">
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
+        {error && <div className="error-msg">{error}</div>}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="student@college.edu"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{ width: '100%', marginTop: '6px' }}
+            disabled={loading}
+          >
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
+        </form>
+
+        <div className="auth-footer">
+          New student? <Link to="/register">Create an account</Link>
         </div>
-
-        <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
-
-      <p className="muted" style={{ marginTop: '14px' }}>
-        New student? <Link to="/register">Register here</Link>
-      </p>
+      </div>
     </div>
   );
 }
